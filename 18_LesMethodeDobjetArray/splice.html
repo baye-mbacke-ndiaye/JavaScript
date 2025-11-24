@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+    <style>
+        .styl {
+            text-align: center;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+   <div class="styl"> <h1>Apprendre la methode splice()</h1></div>
+    <hr>
+
+    <div class=" row m-2">
+        <!-- selectionner la position de depart -->
+        <div class="col-lg-4">
+
+            <h4> a partir de la position</h4>
+            <div class="form-check">
+                <input onclick="getPosition()" class="form-check-input" type="radio" name="position" id="position0"
+                    value="option1" checked>
+                <label class="form-check-label" for="position0">
+                    position 0
+                </label>
+            </div>
+            <div class="form-check">
+                <input onclick="getPosition(1)" class="form-check-input" type="radio" name="position" id="position1"
+                    value="option2">
+                <label class="form-check-label" for="position1">
+                    position 1
+                </label>
+            </div>
+            <div class="form-check">
+                <input onclick="getPosition(2)" class="form-check-input" type="radio" name="position" id="position2"
+                    value="option1" checked>
+                <label class="form-check-label" for="position2">
+                    position 2
+                </label>
+            </div>
+            <div class="form-check">
+                <input onclick="getPosition(3)" class="form-check-input" type="radio" name="position" id="position3"
+                    value="option2">
+                <label class="form-check-label" for="position3">
+                    position 3
+                </label>
+            </div>
+            <div class="form-check">
+                <input onclick="getPosition(4)" class="form-check-input" type="radio" name="position" id="position4"
+                    value="option1" checked>
+                <label class="form-check-label" for="position4">
+                    position 4
+                </label>
+            </div>
+            <div class="form-check">
+                <input onclick="getPosition(5)" class="form-check-input" type="radio" name="position" id="position5"
+                    value="option2">
+                <label class="form-check-label" for="position5">
+                    position 5
+                </label>
+            </div>
+            <div class="form-check">
+                <input onclick="getPosition(6)" class="form-check-input" type="radio" name="position" id="position6"
+                    value="option2">
+                <label class="form-check-label" for="position6">
+                    position 6
+                </label>
+            </div>
+
+
+
+        </div>
+
+        <!-- selectionner le nombre d'elements a supprimer -->
+        <div class="col-lg-4">
+
+            <h4> supprimer</h4>
+            <div class="form-check">
+                <input onchange="getNbElementToDelete(0)" class="form-check-input" type="radio" name="nbelements"
+                    id="nbelements0" value="option1" checked>
+                <label class="form-check-label" for="nbelements0">
+                    0 element
+                </label>
+            </div>
+            <div class="form-check">
+                <input onchange="getNbElementToDelete(1)" class="form-check-input" type="radio" name="nbelements"
+                    id="nbelements1" value="option2">
+                <label class="form-check-label" for="nbelements1">
+                    1 elements
+                </label>
+            </div>
+            <div class="form-check">
+                <input onchange="getNbElementToDelete(2)" class="form-check-input" type="radio" name="nbelements"
+                    id="nbelements2" value="option1" checked>
+                <label class="form-check-label" for="nbelements2">
+                    2 elements
+                </label>
+            </div>
+            <div class="form-check">
+                <input onchange="getNbElementToDelete(3)" class="form-check-input" type="radio" name="nbelements"
+                    id="nbelements3" value="option2">
+                <label class="form-check-label" for="nbelements3">
+                    3 elements
+                </label>
+            </div>
+            <div class="form-check">
+                <input onchange="getNbElementToDelete(4)" class="form-check-input" type="radio" name="nbelements"
+                    id="nbelements4" value="option1" checked>
+                <label class="form-check-label" for="nbelements4">
+                    4 elements
+                </label>
+            </div>
+            <div class="form-check">
+                <input onchange="getNbElementToDelete(5)" class="form-check-input" type="radio" name="nbelements"
+                    id="nbelements5" value="option2">
+                <label class="form-check-label" for="nbelements5">
+                    5 elements
+                </label>
+            </div>
+            <div class="form-check">
+                <input onchange="getNbElementToDelete(6)" class="form-check-input" type="radio" name="nbelements"
+                    id="nbelements6" value="option2">
+                <label class="form-check-label" for="nbelements6">
+                    6 elements
+                </label>
+            </div>
+
+
+
+        </div>
+
+        <!-- selectionner liste des elements a ajouter -->
+        <div class="col-lg-4">
+
+            <h4> ajouter</h4>
+            <div class="form-check">
+                <input onchange="getNbElementToAdd('Lundi')" class="form-check-input" type="checkbox"
+                    name="exampleRadios" id="exampleRadios0" value="option1" checked>
+                <label class="form-check-label" for="exampleRadios0">
+                    Lundi
+                </label>
+            </div>
+            <div class="form-check">
+                <input onchange="getNbElementToAdd('Mardi')" class="form-check-input" type="checkbox"
+                    name="exampleRadios" id="exampleRadios1" value="option2">
+                <label class="form-check-label" for="exampleRadios1">
+                    Mardi
+                </label>
+            </div>
+            <div class="form-check">
+                <input onchange="getNbElementToAdd('Mercredi')" class="form-check-input" type="checkbox"
+                    name="exampleRadios" id="exampleRadios2" value="option1" checked>
+                <label class="form-check-label" for="exampleRadios2">
+                    Mercredi
+                </label>
+            </div>
+            <div class="form-check">
+                <input onchange="getNbElementToAdd('Jeudi')" class="form-check-input" type="checkbox"
+                    name="exampleRadios" id="exampleRadios3" value="option2">
+                <label class="form-check-label" for="exampleRadios3">
+                    Jeudi
+                </label>
+            </div>
+            <div class="form-check">
+                <input onchange="getNbElementToAdd('Vendredi')" class="form-check-input" type="checkbox"
+                    name="exampleRadios" id="exampleRadios4" value="option1" checked>
+                <label class="form-check-label" for="exampleRadios4">
+                    Vendredi
+                </label>
+            </div>
+            <div class="form-check">
+                <input onchange="getNbElementToAdd('Samedi')" class="form-check-input" type="checkbox"
+                    name="exampleRadios" id="exampleRadios5" value="option2">
+                <label class="form-check-label" for="exampleRadios5">
+                    Samedi
+                </label>
+            </div>
+            <div class="form-check">
+                <input onchange="getNbElementToAdd('Dimanche')" class="form-check-input" type="checkbox"
+                    name="exampleRadios" id="exampleRadios6" value="option2">
+                <label class="form-check-label" for="exampleRadios6">
+                    Dimanche
+                </label>
+            </div>
+
+
+
+        </div>
+
+    </div>
+
+    <div class="styl"><button onclick="applySplice()" class="btn btn-primary">Appliquer avec splice</button></div>
+    <hr>
+
+
+    <!-- Affichage des éléments sélectionnés -->
+   <div class="styl"> <h4>Éléments sélectionnés (jours) :</h4></div>
+    <ul id="" class="list-group col-lg-3  mx-auto "></ul>
+
+
+    <script>
+
+        //splice permet de supprimer des elements dans un tableau a partir d'un index donner
+        //syntaxe : array.splice(index, nombre d'element a supprimer, element1, element2, ...)
+        position = 1;
+        nbItem = 0;
+        tabJours = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
+        listElementToAdd = [];
+
+        function getPosition(positionSelection) {
+            position = positionSelection;
+
+        }
+
+
+        function getNbElementToDelete(NbItemSelecion) {
+            nbItem = NbItemSelecion;
+
+        }
+
+
+        function getNbElementToAdd(item) {
+            // si la case est cochée on ajoute l'élément dans le tableau
+            if (event.target.checked) {
+                if (!listElementToAdd.includes(item)) {
+                    listElementToAdd.push(item);
+                }
+            }
+            // si la case est décochée on supprime l'élément du tableau
+            else {
+                if (listElementToAdd.includes(item)) {
+                    var position = listElementToAdd.indexOf(item);
+                    if (position != -1) {
+                        listElementToAdd.splice(position, 1);
+                    }
+
+                }
+            }
+
+        }
+        function applySplice() {
+            // Appliquer la méthode splice
+            tabJours.splice(position, nbItem,listElementToAdd);
+            // Mettre à jour l'affichage de la liste
+            miseAJourListe();
+        }
+
+
+
+        function miseAJourListe() {
+            document.querySelector(".list-group").innerHTML = "";
+            // Ajouter chaque fruit comme un élément de liste
+            tabJours.forEach((element, index) => {
+                document.querySelector(".list-group").innerHTML += `${element} <br>`;
+            });
+        }
+
+        // Initialiser la liste au chargement
+        miseAJourListe();
+
+    </script>
+</body>
+
+</html>
+
+</script>
+</body>
+
+</html>

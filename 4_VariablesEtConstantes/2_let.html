@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <!-- apprendre comment declare une variable let -->
+<script>
+    // on ne peut pas declarer une variable locale de meme nom dans le meme scope
+    function test()
+    {
+        // if(true)
+        // {
+        //    let x = 5; 
+        //    let x = 10; 
+        //    console.log(x); 
+        // }
+    
+    }
+    test()
+
+    // on ne peut pas utiliser  une variable locale a l'exterieur de son scope(bloc)
+    function test2()
+    {
+        if(true)
+        {
+           let x = 5;  
+        //    console.log(x); 
+        }
+
+        // ici x n'est pas defini car elle est locale au if
+        // console.log(x);
+
+    }
+    test2()
+
+    // les variable declarer avec let dans le  scope(bloc) distinct ne pose pas de probleme ,sont differents
+    function test3()
+    {
+        let x = 10;
+        if(true)
+        {
+           let x = 5;  
+           console.warn("dans le if x = ",x); 
+        }
+        console.warn(" a l'interieur de la function  x = ",x); 
+
+        // console.log(x);
+
+    }
+    test3()
+</script>
+
+</body>
+</html>

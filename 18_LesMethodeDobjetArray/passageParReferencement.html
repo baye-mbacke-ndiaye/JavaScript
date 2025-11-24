@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <p id="demo"></p>
+
+    <script>
+        // exemple 1 le passage par reférence pour les objets dans un tableau
+        const tabFruis = tabFruitSauv = ["Banane", "Orange", "Lemon", "Apple", "Mango"];
+
+        console.log(tabFruis);
+        console.log(tabFruitSauv);
+        // je vide la veleur orange dans le tableau 
+        delete tabFruis[1];
+        console.warn("apres detete orange");
+        
+        console.log(tabFruis); // ["Banane", , "Lemon", "Apple", "Mango"];
+        console.log(tabFruitSauv);// ["Banane", , "Lemon", "Apple", "Mango"];
+
+        // exemple 2 le passage par reférence pour les objets dans un tableau
+        // creation des objets personne modou et samba
+        var samba = new personne("samba", "sow", "10 ans");
+        var modou = new personne("modou", "sow", "12 ans");
+        function personne(prenom, nom, age) {
+            this.prenom = prenom;
+            this.nom = nom;
+            this.age = age;
+        }
+
+        // creation de l'objet victor qui reference l'objet modou
+        var victor = modou;
+        console.log("affichage avec victor");
+        console.log(victor.prenom); // modou {prenom: 'modou', nom: 'sow', age: '12 ans'}
+
+        // creation l'objet de issa
+        var issa = new Object();
+        issa = victor; // issa reference l'objet modou
+        console.log("affichage avec issa");
+        console.log(issa.prenom); // modou {prenom: 'modou', nom: 'sow', age: '12 ans'}
+        console.log(typeof issa, typeof victor, typeof modou); // object
+
+        // Exemple passage par valeur (s'applique uniquement sur les valeur primitif)
+        var a = 10;
+        var b = a; // b copie la valeur de a
+        b += 5; // on modifie la valeur de b
+        console.log("affichage de a et b");
+        console.log(a); // 10
+        console.log(b); // 15
+
+
+    </script>
+</body>
+
+</html>

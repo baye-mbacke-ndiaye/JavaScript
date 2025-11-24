@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="demo"></p>
+    
+    <script>
+        //slice(start, end) permet de copier une partie d'un tableau dans un nouveau tableau ou on peut spécifier l'index de début et de fin
+
+        const fruits = ["Banane", "Orange", "Lemon", "Apple", "Mango"];
+
+        var sub = fruits.toString().substring(1, 4);
+
+        var newTab = fruits.slice(1, 4); // copie Orange, Lemon et Apple
+        document.getElementById("demo").innerHTML = newTab.join("    ");
+    </script>
+</body>
+</html>

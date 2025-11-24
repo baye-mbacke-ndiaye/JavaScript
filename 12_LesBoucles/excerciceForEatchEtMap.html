@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- 
+    Exercice
+    ==========
+    créez un tableau de 4 objets dde personnes. chaque  personne est caratérisée par les propriétés suivantes : prénom, nom, âge et ville.
+    Avec la methode for each () et afficher de maniere separe la liste des noms, prenoms adress et villes
+    -->
+    <h3>Liste des prenoms</h3>
+    <p id="prenom"></p>
+    <h3>Liste des noms</h3>
+    <p id="nom"></p>
+    <h3>Liste des ages</h3>
+    <p id="age"></p>
+    <h3>Liste des villes</h3>
+    <p id="ville"></p>
+
+    <script>
+        const personnes = [
+            { prenom: "modou", nom: "mbaye", age: 30, ville: "dakar" },
+            { prenom: "amine", nom: "ndiaye", age: 25, ville: "thies" },
+            { prenom: "fatou", nom: "sow", age: 28, ville: "kaolack" },
+            { prenom: "aissatou", nom: "diop", age: 32, ville: "saint louis" }
+        ];
+        let ListePrenoms = "";
+        let Listenoms = "";
+        let Listeages = "";
+        let Listevilles = "";
+
+        personnes.forEach((personne, index, tab) => {
+            ListePrenoms += index + " " + personne.prenom + "<br>";
+            Listenoms += index + " " + personne.nom + "<br>";
+            Listeages += index + " " + personne.age + "<br>";
+            Listevilles += index  + " " + personne.ville + "<br>";
+        });
+        document.getElementById("prenom").innerHTML = ListePrenoms;
+        document.getElementById("nom").innerHTML = Listenoms;
+        document.getElementById("age").innerHTML = Listeages;
+        document.getElementById("ville").innerHTML = Listevilles;
+
+    </script>
+
+
+</body>
+
+</html>

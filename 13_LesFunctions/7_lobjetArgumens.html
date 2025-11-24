@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p  id="demo"></p>
+    <p id="demo2"></p>
+    <p id="peti"></p>
+    <script>
+        function finMax()
+        {
+            let max = -Infinity;
+            for (let i = 0; i < arguments.length; i++) {
+                if (arguments[i] > max) {
+                     max = arguments[i];
+                }
+                
+            }
+            return max;
+
+        }
+        document.getElementById("demo").innerHTML= " la valeur maximal esl :"+ finMax(10, 40, 30, 400, 20 )
+
+
+        function finMin()
+        {
+            let min = +Infinity;
+            for (let i = 0; i < arguments.length; i++) {
+                if (arguments[i] < min) {
+                     min = arguments[i];
+                }
+                
+            }
+            return min;
+
+        }
+        document.getElementById("demo2").innerHTML= " la valeur minimal esl :"+ finMin(10, 40, 30, 400, 20 )
+
+        function Petit() {
+            let ptt = - Infinity;
+            for (let i = 0; i < arguments.length; i++) {
+                if (arguments[i] > ptt) {
+                     ptt = arguments[i];
+
+                    
+                }
+                
+            }
+            return ptt;
+            
+        }
+          document.getElementById("peti").innerHTML= "la valeur maximale est :"+ Petit(30, 40, 22, 100, 400)
+    </script>
+</body>
+</html>

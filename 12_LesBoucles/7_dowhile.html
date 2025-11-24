@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="demo"></p>
+    <script>
+
+    // Syntaxe de la boucle do...while
+    // do {
+    //     instruction
+    // } while (condition);
+    
+     let i = 11;
+        let text = "";
+        do {
+            text  += " le nombre est  " + i + "<br>";
+        } while (i < 10);
+        document.getElementById("demo").innerHTML = text;
+
+        // Exemple avec un tableau
+        const fruits = ["banane", "orange", "pomme", "mangue"];
+        let result = "";
+        let j = 0;
+        do {
+            result += "fruits " + j + " :" + fruits[j] + "<br>";
+            j++;
+        } while (j < fruits.length);
+        document.getElementById("demo").innerHTML = result;
+
+        // diffrence entre while et do...while
+        let k = 0;
+        let output = "";
+        do {
+            output += "le nombre est " + k + "<br>";
+            k++;
+        } while (k <= 20);
+        document.getElementById("demo").innerHTML = output;
+
+        // while
+        let m = 11;
+        let output2 = "";
+        while (m < 10) {
+            output2 += "le nombre est " + m + "<br>";
+            m++;
+        }
+        document.getElementById("demo").innerHTML = output2;
+
+        const cars = ["BMW", "Volvo", "Saab", "Ford"];
+        let result2 = "";
+        let n = 0;
+        do {
+            result2 += cars[n] + "<br>";
+        } while (cars[n++]);
+        document.getElementById("demo").innerHTML = result2;
+    </script>
+</body>
+</html>

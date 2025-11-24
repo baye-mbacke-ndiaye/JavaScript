@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   <script>
+     /* les structure de stockage en JS */
+     // les variables
+      var maVariable = "Bonjour"; //portée globale ou locale
+      let maVariable2 = "Hello"; // portée locale
+        const maVariable3 = "Salut"; // portée locale et constante
+
+        //les tableaux
+        const monTableau = ["Lundi", 3, "Modou", true, 3.7];
+        console.log(monTableau[0]); // accede a la premiere valeur du tableau
+        console.log(monTableau.length); // affiche la taille du tableau
+        monTableau[1] = "Mardi"; // modifier la valeur a l'index 1
+
+
+        // les objets
+        const personne = {
+            nom : "modou",
+            prenom:"DIOP",
+            age: 30,
+            estMarier: false
+        };
+        console.log(personne.nom); // accede a la valeur de la propriete nom
+
+        // Les cartes
+        const fruit = new Map();
+       ([
+         ["pomme ",500],
+        [200, "nombe enfant"],
+        [false, "marier"],
+       ])
+       console.log(fruit.get("pomme")); // accede a la valeur de la cle pomme
+       console.log(fruit.size); // affiche la taille de la carte
+
+        
+   </script>
+
+   
+
+ 
+</body>
+</html>

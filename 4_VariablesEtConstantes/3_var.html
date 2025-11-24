@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+
+    <script>
+        // apprendre comment declare une variable var
+        // var est une variable globale
+        // on peut declarer plusieur  variable avec var dans le  meme nom dans le meme nom dans une scope (bloc)
+
+        function test() {
+            if (true) {
+                var x = 5;
+                var x = 10;
+                console.log(x);
+            }
+
+        }
+        test()
+
+       
+        // les variable  declarer a l'interieur d'un bloc {} avec var sont accessible depuid l'exterieur 
+
+        function test2() {
+            if (true) {
+                var y = 5;
+            }
+            console.log("valeur de y est ", y); // y est accessible ici
+
+        }
+        test2()
+
+        // les variable  declarer a l'interieur d'un bloc {} avec var sont accessible depuid l'exterieur
+        var y = 15;
+        function test3() {
+            var y = 20;
+            p = "bonjour";
+            if (true) {
+                var y = 5;
+                console.log(p); // p est accessible ici
+            }
+            console.log("valeur de y est ", y); // y est accessible ici
+            console.log(p); // p est accessible ici
+
+        }
+        test3()
+
+    </script>
+</body>
+
+</html>

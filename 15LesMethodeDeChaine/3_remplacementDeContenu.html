@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="demo"> veuillez visiter Microsoft et Microsoft!</p> 
+    <button onclick="changerTaxe()">Changer Microsoft par daaray technologie !</button>
+    <button onclick="changerTaxeAll()">Changer Microsoft par daaray technologie avec remplaceAll!</button>
+    <script>
+        /*
+         Methode de remplacement de contenu
+         ==================================
+         remplace ( chaine1. chaine2)
+         remplaceAll(chaine1. chaine2,) ou remplaceAll(regex, chaine2) - 2021
+        */
+         
+        function changerTaxe() {
+            contenuPra = document.getElementById("demo").innerHTML;
+            document.getElementById("demo").innerHTML = contenuPra.replace("Microsoft", "daaray technologie")
+            
+        }
+         
+
+
+        function changerTaxeAll() {
+            contenuPra = document.getElementById("demo").innerHTML;
+            document.getElementById("demo").innerHTML = contenuPra.replaceAll(/Microsoft/ig, "daaray technologie")
+            
+        }
+
+    </script>
+</body>
+</html>

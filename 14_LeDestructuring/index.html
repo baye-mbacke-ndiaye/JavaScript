@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        
+        // Exemple 1 Pour les tableaux
+        //==============================
+       //  Sans le destructuring
+        const tab = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
+        console.warn("les tableau sans destructuring");
+        console.log(tab[0]);
+        console.log(tab[1]);
+        console.log(tab[2]);
+        console.log(tab[3]);
+        console.log(tab[4]);
+        console.log(tab[5]);
+        console.log(tab[6]);
+        console.log(tab[7]);
+
+
+       //  Avec le destructuring
+
+        var [jour1, jour2, jour3, jour4, jour5] = tab;
+        console.log(jour1);
+        console.log(jour2);
+        console.log(jour3);
+        console.log(jour4);
+        console.log(jour5);
+
+         var [j1, j2,...leRest] = tab;//avec destructuring
+         console.log(leRest);
+
+
+
+      //  ==============================
+        // Exemple 2 pour les objects
+        // =============================
+        //  Sans le destructuring
+        var user = {
+            user1 : "Modou",
+            user2 : "Anna",
+            user4 : "fatou"
+        };
+        console.log(user.user1);
+        console.log(user.user2);
+        console.log(user.user3);
+        
+       //  Avec le destructuring
+       console.warn("les objet -metode 1 avec la destructuring");
+       var {user1, user2, user3} = user;
+       console.log(user1);
+       console.log(user2);
+       console.log(user3);
+
+
+       console.warn("les objet -metode 2 avec la destructuring");
+       var {user1: u1, user2 : u2, user3: u3} = user;
+       console.log(u1);
+       console.log(u2);
+       console.log(u3);
+       
+       // ==============================
+       //  Exemple 3 Avec tableau d'objet
+       var listDesEtudiant= [
+        {prenom : "anna", nom : "seck", adress : "matam", age : 12},
+        {prenom : "fanta", nom : "dem", adress : "touba", age : 19},
+        {prenom : "cheikh", nom : "seck", adress : "dakar", age : 32}
+        //  Sans le destructuring
+       ];
+       console.warn("les tableau d'objet avec sans destructuring ");
+       console.log(listDesEtudiant[0].prenom);
+       console.log(listDesEtudiant[1].prenom);
+       console.log(listDesEtudiant[2].prenom);
+       
+       //  Avec le destructuring
+       console.warn("les tableau d'objet avec sans destructuring ");
+        var [anna, fanta, cheikh] = listDesEtudiant;
+        cosole.log(anna.prenom);
+        cosole.log(fanta.prenom);
+        cosole.log(cheikh.prenom);
+
+        console.log(cheikh.prenom= + "" + cheikh.nom)
+        
+    </script>
+</body>
+
+</html>

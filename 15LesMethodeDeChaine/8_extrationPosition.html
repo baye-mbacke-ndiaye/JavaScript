@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="demo"></p>
+
+    <script>
+        /*
+        methode d'extraction de position
+        ==================================
+        charAt(position)
+        // charCodeAt(possition)
+        acces a la position grace aux crochets []
+        */
+
+        text = " salut les gars";
+        // charAt(position)
+        document.getElementById("demo").innerHTML = text.charAt(0);
+        // charAt(position)
+        document.getElementById("demo").innerHTML = text.charCodeAt(0);
+        //     acces a la position grace aux crochets []
+        document.getElementById("demo").innerHTML = text[1];
+
+    </script>
+</body>
+</html>

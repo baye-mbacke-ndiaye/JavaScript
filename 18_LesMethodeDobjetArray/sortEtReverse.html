@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>tableau originale</h2>
+    <p id="demo"></p>
+    <hr>
+    <h2>tableau trié</h2>
+    <p id="demo2"></p>
+    <hr>
+    <h2>tableau inversé</h2>
+    <p id="demo3"></p>
+
+    <script>
+        //sort() permet de trier les éléments d'un tableau en ordre alphabétique ou numérique
+        const fruits = ["Banane", "Orange", "Apple", "Mango", "Pomme", "Ananas"];
+
+        document.getElementById("demo").innerHTML = fruits.join("    "); 
+        document.getElementById("demo2").innerHTML = fruits.sort().join("    ");
+        //reverse() permet d'inverser l'ordre des éléments d'un tableau
+        document.getElementById("demo3").innerHTML = fruits.reverse().join("    ");
+
+        /*
+        le type primitif le passage en revue des éléments du tableau se fait en comparant les valeurs des éléments
+        pour les objets, le passage en revue des éléments du tableau se fait en comparant les références des objets
+        */
+    </script>
+    
+
+</body>
+</html>

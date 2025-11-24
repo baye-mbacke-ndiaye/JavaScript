@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="demo">Bienvenue Sur daaray technologie!</p>
+    <button onclick="toUpper()"> Mettre en majuscule</button>
+    <button onclick="toloper()"> Mettre en minuscule</button>
+
+    <script>
+ function toUpper() {
+     let text = document.getElementById("demo").innerHTML;
+  document.getElementById("demo").innerHTML = text.toUpperCase();
+    
+ }
+
+
+  function toloper() {
+     let text = document.getElementById("demo").innerHTML;
+  document.getElementById("demo").innerHTML = text.toLowerCase();
+    
+ }
+
+    </script>
+</body>
+</html>

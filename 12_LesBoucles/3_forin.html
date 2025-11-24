@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+<p id="demo"></p>
+    <script>
+        // systaxe de la boucle for...in
+        // for (variable in object){
+        //     instruction
+        // }
+
+        const person = {
+            prenom : " modou",
+            nom : " mbaye",
+            age : 30,
+            ville : " dakar"
+        }
+        let text = ""; 
+        for (const propriete in person) {
+            text += person[propriete];  
+            
+        }
+        document.getElementById("demo").innerHTML = text; 
+
+        // exemple avec un tableau
+        const monTableau = [33, 3, 30, "dakar"];
+        let txt = "";
+        for (const index in monTableau) {
+            txt += monTableau[index] + " ";
+
+        }
+        document.getElementById("demo").innerHTML = txt;
+        // autre exemple
+        const Mtab = [ "banane", "orange", "pomme", "mangue"];
+        let resultat = "";
+        for (const key in Mtab) {
+            resultat += Mtab[key] + " ";
+            
+        }
+        document.getElementById("demo").innerHTML = resultat;
+        
+    </script>
+</body>
+</html>

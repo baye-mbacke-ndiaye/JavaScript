@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <p id="touba1">broum touba jerejeff (touba 1)</p>
+    <p id="touba2">jarama sexxnibrahima faal lampe (touba 2)</p>
+    <p id="p1">je suis le pragraphe indentifient pra1</p>
+    <p id="p2"> je suis le pragraphe indentifient pra 2</p>
+
+    <script>
+        /*
+        nb il existe plusieurs facon d'executer une fonction anonyme
+        ============================================================
+        1. Mettre le retour de la fonction dans une variable et utiliser cette variable
+        comme une fonction
+        2. auto ( invoquer ) exécution de la fonction anonyme
+        3. uriliser un evenement pour declencher l'exécution de la fonction anonyme
+        4. utiliser une fonction anonyme dans un tableau
+        5. utiliser une fonction anonyme dans un objet
+        */
+
+        // exemple 1       Mettre le retour de la fonction dans une variable et utiliser cette variable comme une fonction
+        var x = function (y) { return y * y };
+        console.warn(" execute la fonction dans une variable et utiliser cette variable comme une fonction")
+        console.log(x(5)); // 25
+
+        //exmple 2   auto ( invoquer ) exécution de la fonction anonyme
+        (
+            function () {
+                x = prompt ("entrer un nombre pour calculer son carre");
+                console.warn(" auto ( invoquer ) exécution de la fonction anonyme")
+                console.log(`Le caree de ${x} est ${x * x}`);
+
+            }
+        )();
+
+        // exemple 3 uriliser un evenement pour declencher l'exécution de la fonction anonyme
+            let pra1 = document.getElementById("p1");
+            let pra2 = document.getElementById("p2");
+            pra1.addEventListener("click", function() {
+              alert(pra1.innerHTML); // affiche le contenu du paragraphe
+            });
+            pra2.addEventListener("click", function() {
+              alert(pra2.innerHTML);
+            });
+
+
+            let toub1 = document.getElementById("touba1");
+            let toub2 = document.getElementById("touba2");
+            toub1.addEventListener("click", function() {
+              alert(toub1.innerHTML); // affiche le contenu du paragraphe
+            });
+            toub2.addEventListener("click", function() {
+              alert(toub2.innerHTML);
+            });
+
+    </script>
+</body>
+
+</html>

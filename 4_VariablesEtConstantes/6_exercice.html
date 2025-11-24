@@ -1,0 +1,23 @@
+<!-- Exercices 
+-----------
+Un etudiant est caractérisé par son id, nom, son prénom, sa date de naissance lieu de naissance ecole d'origine et sa classe et sa classe.
+Déclaré les différentes informations de l'étudiant spécifigue (avec affectation de valeur ). Puis afficher les informations de l'étudiant dans la console.
+NB: on peut utiliser le signe + pour faire une concatination.
+
+Exercices2
+Soit ce paragraphe <p id = "demo"> </p> mettez y du contenu issu d'une variable à laide de la méthode grtElementById() -->
+
+<p></p>
+<script>
+    let id = 1;
+    let nom = "saar";
+    let prenom = "mohamed";
+    var $matricule = "A12345";
+    lieuDeNaissance = "dakar";
+    let dateDeNaissance = "01/01/2000";
+    console.log("bonjour"  + prenom +  ":"  + nom +   "ton id est "  + id + "tu es ne le "  + dateDeNaissance + "  a  " + lieuDeNaissance +  "ton matricule est  " + $matricule);
+
+
+    // ex2
+    document.getElementsByTagName("p")[0].innerHTML = prenom +":"+ nom ;
+</script>

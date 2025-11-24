@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <p id="demo"></p>
+    <script>
+        // les jour son commencer de 0 a 6 0 = dimanche 6 = samedi
+        let day;
+        switch (new Date().getDay()) {
+            case 0:
+                day = "Dimanche";
+                break;
+            case 1:
+                day = "Lundi";
+                break;
+            case 2:
+                day = "Mardi";
+                break;
+            case 3:
+                day = "Mercredi";
+                break;
+            case 4:
+                day = "Jeudi";
+                break;
+            case 5:
+                day = "Vendredi";
+                break;
+            case 6:
+                day = "Samedi";
+                break;
+            default:
+                day = "Jour inconnu";
+                break;
+        }
+
+        //exemple 2
+         switch (new Date().getDay()) {
+            case 4:
+            case 5:
+                day = "C'est presque le week-end";
+                break;
+            case 0:
+            case 6:
+                day = "C'est le week-end";
+                break;
+            default:
+                day = "C'est un jour de semaine";
+                break;
+        }
+        document.getElementById("demo").innerHTML = day;
+    </script>
+</body>
+</html>
+
+</body>
+
+</html>

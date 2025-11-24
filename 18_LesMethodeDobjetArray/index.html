@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <h3>Apprendre la methode toString()</h3>
+    <div id="toString" class="m-4" role="alert">
+    </div>
+    <button onclick="searchWithtoString()" class="m-2 btn btn-primary">Rechercher un elements dans le tableu</button>
+    <hr>
+
+    <h3>Apprendre la methode join()</h3>
+    <div id="join" class="m-4" role="alert"></div>
+    <button onclick="appredreJoin()" class="m-2 btn btn-primary">Separe les elements dans le tableu par * </button>
+
+
+    <h3>Apprendre la methode pop()</h3>
+    <div id="pop" class="m-4" role="alert"></div>
+    <!-- afficher la liste des elements -->
+    <ul class="list-group col-lg-3  mx-auto "></ul>
+    </ul>
+    <div style="text-align: center;">
+        <button onclick="deleteLastitem()" class="m-2 btn btn-primary" id="bntDeletLastItem">supprimer le dernier
+            elements dans le tableau</button>
+    </div>
+
+
+    <hr>
+
+    <h3>Apprendre la methode push()</h3>
+    <div id="push" class="m-4" role="alert"></div>
+
+    <ul id="pushId" class="list-group col-lg-3  mx-auto ">
+    </ul>
+    <div style="text-align: center;">
+        <button onclick="addLastitem()" class="m-2 btn btn-primary" id="btnAddFirsItem">ajouter un elements dans le
+            tableau</button>
+    </div>
+
+    <hr>
+
+    <h3>Apprendre la methode shift()</h3>
+    <div id="shift" class="m-4" role="alert"></div>
+    <!-- afficher la liste des elements -->
+    <ul id="shiftUlid" class="list-group col-lg-3  mx-auto "></ul>
+    </ul>
+    <div style="text-align: center;">
+        <button onclick="deleteFirstitem()" class="m-2 btn btn-primary" id="bntDeletFirstItem">supprimer le premier
+            elements dans le tableau</button>
+    </div>
+
+
+    <hr>
+
+    <h3>Apprendre la methode unishift()</h3>
+    <div id="unishift" class="m-4" role="alert"></div>
+
+    <ul id="unishiftId" class="list-group col-lg-3  mx-auto ">
+    </ul>
+    <div style="text-align: center;">
+        <button onclick="addFirstitem()" class="m-2 btn btn-primary" id="buttunAddFirsItem">ajouter un premiere elements dans le
+            tableau</button>
+    </div>
+
+
+
+
+
+    <script>
+        //toString
+        const fruits = ["Banane", "Orange", "Apple", "Mango"];
+
+        function searchWithtoString() {
+            // rechercher si saissie user est dans le tableau
+            sassieUsser = prompt("entrez un elements dans le tableu")
+            if (fruits.toString().toLowerCase().includes(sassieUsser.toLowerCase())) {
+                alertSuccess("toString", `${sassieUsser} est bien dans le tableau de fruis`)
+            }
+            else {
+                alertDanger("toString", `${sassieUsser} n' est pas dans le tableau de fruis`);
+            }
+
+        }
+
+
+
+        //join(separateur)
+        if (document.getElementById("join").innerHTML.trim() == "") {
+            document.getElementById("join").innerHTML = fruits;
+
+        }
+
+        appredreJoin = () => {
+            alertSuccess("join", fruits.join("*"))
+            // document.getElementById("join").innerHTML = fruits.join("*");
+
+        }
+
+
+        // pop() : supprime et retourne le dernier élément du tableau
+
+
+        deleteLastitem = () => {
+            // Effacer les messages précédents
+            viderMessage("pop");
+
+            if (fruits.length > 0) {
+                // supprimer du dernier element du tableau
+                const itemDeleted = fruits.pop();
+                alertDanger("pop", `Le dernier élément "${itemDeleted}" a été supprimé du tableau`);
+
+                // mise en jour du tableau
+                getAllFruits();
+
+                // si plus d'éléments, laisser le bouton actif, sinon le désactiver
+                if (fruits.length === 0) {
+                    document.getElementById("bntDeletLastItem").disabled = true;
+                    alertDanger("pop", `Le tableau est maintenant vide`);
+                }
+            }
+            else {
+                document.getElementById("bntDeletLastItem").disabled = true;
+                alertDanger("pop", `Le tableau est vide`);
+            }
+        }
+
+
+        // la methode push() 
+        function addLastitem() {
+            sassieUsser = prompt("entrez un elements a ajouter dans le tableu");
+
+            if (!fruits.toString().toLowerCase().includes(sassieUsser.toLowerCase())) {
+                fruits.push(sassieUsser);
+            }
+            else {
+                alert(`${sassieUsser} existe deja dans le tableau`);
+                addLastitem();
+            }
+            getAllFruits("#pushId"); // mis en jour de la tableau
+            // fruits.push(sassieUsser);
+            // getAllFruits("#pushId"); // mis en jour de la liste HTML
+
+
+
+        }
+
+        // la methode shift() permet de supprimer le premier element du tableau 
+
+        deleteFirstitem = () => {
+            // Effacer les messages précédents
+            viderMessage("shift");
+
+            if (fruits.length > 0) {
+                // supprimer du premier element du tableau
+                const itemDeleted = fruits.shift();
+                alertDanger("shift", `Le premier élément "${itemDeleted}" a été supprimé du tableau`);
+
+                // mise en jour du tableau
+                getAllFruits("#shiftUlid");
+
+                // si plus d'éléments, laisser le bouton actif, sinon le désactiver
+                if (fruits.length === 0) {
+                    document.getElementById("bntDeletFirstItem").disabled = true;
+                    alertDanger("shift", `Le tableau est maintenant vide`);
+                }
+            }
+            else {
+                document.getElementById("bntDeletFirstItem").disabled = true;
+                alertDanger("shift", `Le tableau est vide`);
+            }
+        }
+
+        // la methode unshift() permet d'ajouter un element au debut du tableau
+         function addFirstitem() {
+            sassieUsser = prompt("entrez un elements a ajouter dans le tableu");
+
+            if (!fruits.toString().toLowerCase().includes(sassieUsser.toLowerCase())) {
+                fruits.unshift(sassieUsser);
+            }
+            else {
+                alert(`${sassieUsser} existe deja dans le tableau`);
+                addFirstitem();
+            }
+            getAllFruits("#unishiftId"); // mis en jour de la tableau
+            // fruits.push(sassieUsser);
+            // getAllFruits("#pushId"); // mis en jour de la liste HTML
+
+
+
+        }
+
+
+        //=========================Others Fuctiond========================
+        // alert vert
+        function alertSuccess(idBalise, message) {
+            document.getElementById(idBalise).innerHTML = message;
+            document.getElementById(idBalise).classList.add("alert", "alert-success");
+        }
+
+        // alert rouge
+        function alertDanger(idBalise, message) {
+            document.getElementById(idBalise).innerHTML = message;
+            document.getElementById(idBalise).classList.add("alert", "alert-danger");
+
+        }
+        // permet de vider le message
+        function viderMessage(idBalise, message) {
+            document.getElementById(idBalise).innerHTML = "";
+            if (document.getElementById(idBalise).classList.contains("alert-success")) {
+
+                document.getElementById(idBalise).classList.remove("alert", "alert-success");
+            }
+            document.getElementById(idBalise).classList.remove("alert", "alert-danger");
+
+        }
+
+
+        // permet de mettre mis en jour les element dans la balise ul  
+        function getAllFruits(idBalise = ".list-group") {
+            document.querySelector(idBalise).innerHTML = "";
+            const ul = document.querySelector(idBalise);
+            // if (!ul) return;
+            // ul.innerHTML = "";
+
+            // Ajouter chaque fruit comme un élément de liste
+            fruits.forEach(element => {
+                const li = document.createElement("li");
+                li.className = "list-group-item";
+                li.textContent = element;
+                ul.appendChild(li);
+            });
+        }
+        
+        // Initialiser la liste au chargement
+        getAllFruits();
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- 
+     De Tranformation en chaine
+    ==========================
+    toString()
+    toExponnetial()
+    toFixed()
+    toPreision()
+    valueOf()
+     -->
+    <h3>Apprendre toString() </h3>
+    <p id="demo"></p>
+
+    <h3>Apprendre toExponnetial() </h3>
+    <p id="toExponnetial"></p>
+
+    <h3>Apprendre toFixed() </h3>
+    <p id="toFixed"></p>
+
+    <h3>Apprendre toPrecision() </h3>
+    <p id="toPrecision"></p>
+
+
+    <script>
+
+        //toString
+        let x = "123";
+        console.warn("type de x avant trastypage");
+        console.log(typeof (x));
+
+        console.warn("type de x apres trastypage");
+        document.getElementById("demo").innerHTML = x.toString() + "<br>" +//123
+            (123 + 25).toString() + "<br>" +
+            typeof (x.toString()); //string
+        x = x.toString();
+        console.log(typeof (x));
+
+
+        //toExponnetial()
+        let y = 9.656;
+        document.getElementById("toExponnetial").innerHTML = "toExponnetial de 9.656 est : " + y.toExponential() + "<br>" +
+            " deux chiffre apres la vitgule de 9.656 est : " + y.toExponential(2) + "<br>" +
+            " quatre chiffre apres la vitgule de 9.656 est : " + y.toExponential(4) + "<br>" +
+            " six chiffre apres la vitgule de 9.656 est : " + y.toExponential(6) + "<br>" +
+            " huite chiffre apres la vitgule de 9.656 est : " + y.toExponential(8) + "<br>";
+
+
+        //toFixed()
+        let z = 9.656;
+        document.getElementById("toFixed").innerHTML = "  Arrondir 9.656 est : " + z.toFixed() + "<br>" +
+            " Arrondir deux chiffre apres la vitgule de 9.656 est : " + z.toFixed(2) + "<br>" +
+            " Arrondir quatre chiffre apres la vitgule de 9.656 est : " + z.toFixed(4) + "<br>" +
+            " Arrondir six chiffre apres la vitgule de 9.656 est : " + z.toFixed(6) + "<br>" +
+            " Arrondir huite chiffre apres la vitgule de 9.656 est : " + z.toFixed(8) + "<br>";
+
+        //toPrecision()
+        let a = 9.656;
+        document.getElementById("toPrecision").innerHTML = "  Arrondir 9.656 est : " + a.toPrecision() + "<br>" +
+            " Arrondir deux chiffre apres la vitgule de 9.656 est : " + a.toPrecision(2) + "<br>" +
+            " Arrondir quatre chiffre apres la vitgule de 9.656 est : " + a.toPrecision(4) + "<br>" +
+            " Arrondir six chiffre apres la vitgule de 9.656 est : " + a.toPrecision(6) + "<br>" +
+            " Arrondir huite chiffre apres la vitgule de 9.656 est : " + a.toPrecision(8) + "<br>";
+
+
+    </script>
+</body>
+
+</html>

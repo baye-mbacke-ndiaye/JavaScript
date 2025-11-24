@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="demo"></p>
+
+    <script>
+        /*
+        methode d'extraction
+        ===================
+        slice (star .end)
+        substring (star, end)
+        substr ( star, lengt)
+        */
+
+        //  slice (star .end)
+        var text = "bonjour tout le monde";
+        part = text.slice(7,12)  //permet d'ectrair le mot a part de 0
+        document.getElementById("demo").innerHTML = part;
+        
+        
+        // substring (star, end)
+        part = text.substring(-4,3);
+        document.getElementById("demo").innerHTML = part;
+
+
+        //substr ( star, lengt)
+        part = text.substr(5,4);
+        decodeURIComponent.getElementById("demo").innerHTML = part;
+        
+
+    </script>
+</body>
+</html>

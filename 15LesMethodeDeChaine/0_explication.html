@@ -1,0 +1,77 @@
+<h1>Méthodes de chaîne JavaScript — Explications et exemples</h1>
+
+<p>Les chaînes (String) en JavaScript sont immuables : toute "modification" renvoie une nouvelle chaîne.</p>
+
+<h2>Accès et propriétés</h2>
+<pre><code>str.length  // longueur
+str[0]        // premier caractère (undefined si hors bornes)
+str.charAt(i) // retourne '' si hors bornes</code></pre>
+
+<h2>Recherche</h2>
+<pre><code>str.indexOf(substr)    // position 1re occurrence ou -1
+str.lastIndexOf(substr)    // dernière occurrence
+str.includes(substr)       // true/false
+str.startsWith(substr)
+str.endsWith(substr)</code></pre>
+
+<h2>Extraction</h2>
+<pre><code>str.slice(start, end)      // accepte indices négatifs
+str.substring(a, b)          // negative -> 0, swap si a>b
+str.substr(start, length)    // dépréciée (éviter)</code></pre>
+
+<h2>Transformation</h2>
+<pre><code>str.toLowerCase()
+str.toUpperCase()
+str.trim(), str.trimStart(), str.trimEnd()
+str.repeat(n)
+str.concat(other)</code></pre>
+
+<h2>Remplacement et découpe</h2>
+<pre><code>str.split(sep, limit)       // renvoie un tableau
+str.replace(search, replace)    // replace 1 occurrence si search string
+str.replaceAll(search, replace) // remplace toutes (ou utiliser regex /g)</code></pre>
+
+<h2>Unicode & comparaison</h2>
+<pre><code>str.normalize('NFC')         // normaliser formes Unicode
+str.localeCompare(other)         // comparaison locale (tri)</code></pre>
+
+<h2>Gotchas importants</h2>
+<ul>
+	<li>slice vs substring : slice accepte indices négatifs, substring non.</li>
+	<li>replace('a','b') remplace seulement la première occurrence — utilisez replaceAll ou /g.</li>
+	<li>Indexation par [] renvoie undefined hors bornes ; charAt renvoie '' (chaîne vide).</li>
+	<li>Caractères Unicode dits "surrogate pairs" (émoticônes) comptent pour 2 unités UTF-16 — utiliser [...str] ou
+		Array.from(str) pour itérer par "grapheme cluster" simple.</li>
+	<li>Les chaînes sont immuables : str[0] = 'x' ne modifie pas str.</li>
+</ul>
+
+<h2>Exemples exécutables</h2>
+<pre id="out"></pre>
+
+<script>
+	// exemples ; écrit aussi dans la console
+	const examples = [];
+	const s = "  Café ☕️ — JavaScript  ";
+	examples.push(["origine", JSON.stringify(s)]);
+	examples.push(["length", s.length]);
+	examples.push(["trim", JSON.stringify(s.trim())]);
+	examples.push(["toLowerCase", s.toLowerCase()]);
+	examples.push(["includes 'Java'", s.includes("Java")]);
+	examples.push(["indexOf 'a'", s.indexOf("a")]);
+	examples.push(["slice(-10)", JSON.stringify(s.slice(-10))]);
+	examples.push(["split(' ')", JSON.stringify(s.split(/\s+/).filter(Boolean))]);
+	examples.push(["replace('JavaScript','JS')", JSON.stringify(s.replace("JavaScript", "JS"))]);
+	examples.push(["replaceAll('a','A')", JSON.stringify(s.replaceAll("a", "A"))]);
+	examples.push(["repeat(2)", JSON.stringify("ab".repeat(2))]);
+	// Unicode / surrogate pair demo
+	const u = "😀"; // emoji (surrogate pair)
+	examples.push(["emoji length", u.length]); // souvent 2
+	examples.push(["emoji using [...u].length", [...u].length]); // 1
+	// affichage
+	const out = examples.map(e => `${e[0]} → ${e[1]}`).join("\n");
+	document.getElementById("out").textContent = out;
+	console.log(out);
+</script>
+</body>
+
+</html>

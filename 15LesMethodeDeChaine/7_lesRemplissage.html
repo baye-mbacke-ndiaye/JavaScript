@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="demo"></p>
+
+    <script>
+
+        /*
+        Methode de remplissage
+        ======================
+        padStart(taille, chaine)
+        padEnd( taille, chaine)
+        */
+
+        var text = "Bonjour";
+        text0 = text.padEnd(9 , "*");
+        text1 = text.padStart(9, ".*");
+
+        // montant = "100";
+        montant = prompt("entrez un montamt");
+        if (montant.lenght == 3) {
+            montanFortmater = montant.padEnd(6, ".00");
+            
+        }
+
+         if (montant.lenght == 4) {
+            montanFortmater = montant.padEnd(7, ".00");
+            
+            
+        }
+         if (montant.lenght == 5) {
+            montanFortmater = montant.padEnd(8, ".00");
+            
+            
+        }
+        document.getElementById("demo").innerHTML = montanFortmater;
+    </script>
+</body>
+</html>

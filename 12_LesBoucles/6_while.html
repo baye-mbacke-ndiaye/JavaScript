@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+  <p id="demo"></p>
+  
+  <script>
+   // Syntaxe de la boucle while
+    // while (condition) {
+    //     instruction
+    // }
+    let i = 0;
+    let text = "";
+     while (i < 10 ) {
+        text += " le nombre est " + i + "<br>";
+        i++; // incrémentation de i
+        
+     }
+        document.getElementById("demo").innerHTML = text;
+
+        // Exemple avec un tableau
+        const fruits = ["banane", "orange", "pomme", "mangue"];
+        let result = "";
+        let j = 0;
+        while (j < fruits.length) {
+            result += "fruit" + j + " :  "  + fruits[j] + "<br>";
+            j++; // incrémentation de j
+            
+        }
+        document.getElementById("demo").innerHTML = result;
+
+        // Exemple avec une condition
+        let k = 0;
+        let output = "";
+        while (k <= 20) {
+            output += "le nombre est " + k + "<br>";
+            k ++; // incrémentation de k
+
+        }
+        document.getElementById("demo").innerHTML = output;
+  </script>
+</body>
+</html>

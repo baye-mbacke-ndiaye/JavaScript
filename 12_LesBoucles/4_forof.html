@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="demo"></p>
+    <script>
+
+        // systaxe de la boucle for...of
+        // for (variable of iterable){
+        //     instruction
+        // }
+
+       // exemple avec un tableau
+       const voiture = [ "BMW", "Audi", "Renault", "Peugeot"];
+         let txt = "";
+         for (const element of voiture) {
+            txt += element + "<br>";
+            
+         }
+            document.getElementById("demo").innerHTML = txt;
+            // autre exemple
+
+            text = "";
+            const chaine = "Modou Mbaye";
+            for (const char of chaine) {
+                text += char + "<br>"; // char represente chaque caractere de la chaine
+                
+            }
+            document.getElementById("demo").innerHTML = text;
+
+            // exemple 
+            const nombres = [45, 4, 9, 16, 25];
+            let resultat ="";
+            for (const num of nombres) {
+                resultat += num + "<br>";
+                
+            }
+            document.getElementById("demo").innerHTML = resultat;
+
+            
+    </script>
+</body>
+</html>

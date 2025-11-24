@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversion en JavaScript</title>
+</head>
+
+<body>
+    <h3>Apprendre Number()</h3>
+    <p id="number"></p>
+
+    <h3>Apprendre parseFloat()</h3>
+    <p id="parseFloat"></p>
+
+    <h3>Apprendre parseInt()</h3>
+    <p id="parseInt"></p>
+
+    <script>
+        // ---------- Méthode Number() ----------
+        document.getElementById("number").innerHTML =
+            "Number(true) = " + Number(true) + "<br>" + // 1
+            "Number(false) = " + Number(false) + "<br>" + // 0
+            "Number('10') = " + Number("10") + "<br>" + // 10
+            "Number(' 10') = " + Number(" 10") + "<br>" + // 10
+            "Number('10 ') = " + Number("10 ") + "<br>" + // 10
+            "Number('10.33') = " + Number("10.33") + "<br>" + // 10.33
+            "Number('10,33') = " + Number("10,33") + "<br>" + // NaN
+            "Number('10 33') = " + Number("10 33") + "<br>" + // NaN
+            "Number('John') = " + Number("John"); // NaN
+
+
+        // ---------- Méthode parseFloat() ----------
+        document.getElementById("parseFloat").innerHTML =
+            "parseFloat('10') = " + parseFloat("10") + "<br>" +
+            "parseFloat('10.33') = " + parseFloat("10.33") + "<br>" +
+            "parseFloat('10 20 30') = " + parseFloat("10 20 30") + "<br>" +
+            "parseFloat('10 years') = " + parseFloat("10 years") + "<br>" +
+            "parseFloat('years 10') = " + parseFloat("years 10");
+
+
+        // ---------- Méthode parseInt() ----------
+        document.getElementById("parseInt").innerHTML =
+            "parseInt('-10') = " + parseInt("-10") + "<br>" +
+            "parseInt('-10.33') = " + parseInt("-10.33") + "<br>" +
+            "parseInt('10') = " + parseInt("10") + "<br>" +
+            "parseInt('10.33') = " + parseInt("10.33") + "<br>" +
+            "parseInt('10 6') = " + parseInt("10 6") + "<br>" +
+            "parseInt('10 years') = " + parseInt("10 years") + "<br>" +
+            "parseInt('years 10') = " + parseInt("years 10");
+    </script>
+</body>
+
+</html>

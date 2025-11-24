@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <p id="demo"></p>
+    <script>
+        //systaxe de la boucle for
+        // for (initialisation; condition; increment/decrement){
+        //     instruction
+        // }
+
+        //exemple 1 : afficher les nombres de 0 a 9
+        for (let i = 0; i < 10; i++) {
+            console.log(i);
+        }
+        //exemple 2 : afficher les elements d'un tableau
+        const voitures = ["toyota", "mercedes", "audi", "bmw"];
+        for (let i = 0; i < voitures.length; i++) {
+            console.log(voitures[i]);
+        }
+        //exemple 3 : afficher les elements d'un tableau en sens inverse
+        for (let i = voitures.length - 1; i >= 0; i--) {
+            console.log(voitures[i]);
+        }
+
+        // syntexe de la boucle for...of
+        // for( expression 1, expression 2 of expression 3){
+        //     instruction
+        // }
+
+
+        // exemple 1
+        text = "";
+        const cars = ["toyota", "mercedes", "audi", "bmw"];
+        for (let i = 0; i < cars.length; i++) {
+            text += cars[i] + "<br>";
+
+
+        }
+        document.getElementById("demo").innerHTML = text;
+
+        // exemple 2
+
+        let i, taille, text2;
+
+
+        for (i = 0, taille = cars.length, text2 = ""; i < taille; i++) {
+            text2 += cars[i] + "<br>";
+
+
+        }
+        document.getElementById("demo").innerHTML = text2;
+
+        // exemple 3 sans l'expression une
+        let text3 = "";
+        let j = 0;
+        for (; j < cars.length; j++) {
+            text3 += cars[j] + "<br>";
+        }
+        document.getElementById("demo").innerHTML = text3;
+
+        // exemple 4 sans l'expression deux
+        function texte() {
+            let text4 = "";
+            let k = 0;
+            for (; ; k++) {
+                if (k == 4) {
+                    return;
+
+                }
+                else {
+                    text4 += cars[k] + "<br>";
+                }
+                document.getElementById("demo").innerHTML = "fi"+text4;
+
+
+            }
+        }
+
+      texte() 
+
+        // exemple 5 sans l'expression trois
+        let text5 = "";
+        let m = 0;
+        for (; m < cars.length;) {
+            text5 += cars[m] + "<br>";
+            m++;
+        }
+        document.getElementById("demo").innerHTML = text5;
+    </script>
+</body>
+
+</html>

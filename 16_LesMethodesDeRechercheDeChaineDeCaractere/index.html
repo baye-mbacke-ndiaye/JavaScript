@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+  
+
+</head>
+
+<body>
+    <!-- 
+    les methode de recherche de chaine 
+    ===================================
+    indexof()
+    lastIndexOf()
+    search()
+    match()
+    matchAll()
+    includes(values)
+    startsWith(values)
+    endsWith(value) -->
+
+    <div class="p-5 mb-4 bg-body-tertiary rounded-3">
+        <div class="container-fluid py-5">
+            <h1 class="display-5 fw-bold">Apprendre la Methode de recherche de chaine</h1>
+            <!-- apprende indexOf() -->
+            <h3>Apprendre indexOf()</h3>
+            <p class="col-md-8 fs-4" id="indexofId"></p>
+            <p id="demo"></p>
+            <button class="btn btn-primary btn-lg" type="button" onclick="getIndexOf()">Recuperer la position via
+                indexOf</button>
+            <hr>
+
+
+            <!-- apprende lastindexOf() -->
+            <h3>Apprendre LastindexOf()</h3>
+            <p class="col-md-8 fs-4" id="lastIndexOf"></p>
+            <p id="demo2"></p>
+            <button class="btn btn-danger btn-lg" type="button" onclick="getlastIndexOf()">Recuperer la position via
+                lastIndexOf</button>
+
+
+            <!-- apprende search() -->
+            <h3>Apprendre Search()</h3>
+            <p class="col-md-8 fs-4" id="searchId">Apprenez sur daaray technologie car ; elle youtube pour apprendre la
+                technologie</p>
+            <p id="message"></p>
+            <button class="btn btn-warning btn-lg" type="button" onclick="getTextDaarayTch()">Recharger daaray
+                technologie</button>
+            <hr>
+
+            <!-- apprende match() -->
+            <h3>Apprendre match()</h3>
+            <p class="col-md-8 fs-4" id="matchId"> The rain in spain stays minly in the plain</p>
+            <p id="message2"></p>
+            <button class="btn btn-info btn-lg" type="button" onclick="searchAin()">Afficher le nombre de ain </button>
+            <hr>
+
+            <!-- apprende matchAll() -->
+            <h3>Apprendre matchAll()</h3>
+            <p class="col-md-8 fs-4" id="matchAllId">I love cats. Cats are very easy to love. Cats are very popular.
+            </p>
+            <p id="message3"></p>
+            <button class="btn btn-dark btn-lg" type="button" onclick="searchACats()">Afficher le nombre de cats
+            </button>
+            <hr>
+
+
+            <!-- apprende includes() -->
+            <h3>Apprendre includes()</h3>
+            <!-- le texte -->
+            <p class="col-md-8 fs-4" id="includesId">I love cats. Cats are very easy to love. Cats are very popular.
+            </p>
+            <!-- message -->
+            <p class="col-md-8 fs-4" id="message4"></p>
+            <!-- message erreur  -->
+            <div class="" role="alert" id="messageErreurIncludes">
+            </div>
+
+            <button class="btn btn-secondary btn-lg" type="button" onclick="searchACats()">Afficher le nombre de cats
+            </button>
+            <hr>
+
+            <!-- apprende startWith et endWith() -->
+            <h3>Apprendre startWith et endWith()</h3>
+            <p id="message5"></p>
+            <div class="" role="alert" id="messageErreurStartWith">
+                <button class="btn btn-primary btn-lg" type="button" onclick="getDateNaissance()">Recharcher cats si
+                    vous avez 18 ans
+                </button>
+                <hr>
+
+            </div>
+
+        </div>
+
+
+
+        <script>
+            // indexOf(): 
+
+            text = "Anticonstitutionnement";
+            function getIndexOf() {
+                mot = prompt("recher un mot sur le texte `Anticonstitutionnement`");
+                message = "le mot rechercher " + mot + "est a la position";
+                result = text.indexOf(mot);
+                if (result != -1) {
+                    document.getElementById("demo").innerHTML = message + text.indexOf(mot).toString().concat(" du texte");
+                    backroundvert("demo");
+
+                } else {
+                    document.getElementById("demo").innerHTML = "le texte que vous aves saissie " + mot + " est introvable";
+                    backroundreuge("demo");
+                }
+            }
+
+
+
+
+            // lastindexOf(): 
+
+
+            function getlastIndexOf() {
+                mot = prompt("recher un mot sur le texte `Anticonstitutionnement`");
+                message = "le mot rechercher " + mot + "est a la position";
+                result = text.lastIndexOf(mot);
+                if (result != -1) {
+                    document.getElementById("demo2").innerHTML = message + text.lastIndexOf(mot).toString().concat(" du texte");
+                    backroundvert("demo2");
+
+                } else {
+                    document.getElementById("demo2").innerHTML = "le texte que vous aves saissie " + mot + " est introvable";
+                    backroundreuge("demo2");
+                }
+            }
+
+            function backroundvert(value) {
+                value = value.toString();
+                document.getElementById(value).style.backgroundColor = "green";
+                document.getElementById(value).style.color = "#fff";
+                document.getElementById(value).style.fontWeight = "bold";
+                document.getElementById(value).style.padding = "22px";
+            }
+            // pour 7le backround rouge
+            function backroundreuge(value) {
+                value = value.toString();
+                document.getElementById(value).style.backgroundColor = "brown";
+                document.getElementById(value).style.color = "#fff";
+                document.getElementById(value).style.fontWeight = "bold";
+                document.getElementById(value).style.padding = "22px";
+            }
+
+
+            //  search() chercher une séquence de caractere dans une chaine de caractere et renvoie l'index position de la premiere apparition  occurence
+            function getTextDaarayTch() {
+                mot = prompt("recharcher un mot sur le texte ci-dessous");
+
+                // texte = document.getElementById("searchId").innerHTML;
+                if (mot.search("daaray technologie") == -1) {
+                    document.getElementById("message").innerHTML = mot + "  est inntrovable ";
+                    backroundreuge("message");
+                }
+                else {
+                    document.getElementById("message").innerHTML = mot + "  est bien trovee sur le text ";
+                    backroundvert("message");
+                }
+            }
+
+            //  match() elle permet  chercher une séquence de caractere dans une chaine de caractere (ou un expression reguliere ) et renvoie un tableau optenant le ou les resultats ( si on utilise les RegEx ) l'index (position) de la premiere apparition,
+
+
+            function searchAin() {
+                if (confirm("voulez vous rechercher sans expresion reguliere ")) {
+                    nbFois = document.getElementById("matchId").innerHTML.match("ain").length;
+                    if (nbFois == 1) {
+                        nbFois = "une seule "
+                    }
+                    document.getElementById("message2").innerHTML = "le mot ain est apparu " + nbFois + " fois dans la recherche";
+                    backroundvert("message2");
+                }
+                else {
+                    nbFois = document.getElementById("matchId").innerHTML.match(/ain/ig).length;
+                    document.getElementById("message2").innerHTML = "le mot ain est apparu " + nbFois + " fois dans la recherche";
+                    backroundreuge("message2");
+                }
+
+            }
+
+
+            //matchAll elle permet  chercher une séquence de caractere dans une chaine de caractere (ou un expression reguliere ) et renvoie un iterator  contenant les resultat de la correspondance
+
+
+            function searchACats() {
+                saissieUser = prompt("Recharcherz Cats ou cats.");
+                if (confirm("voulez vous rechercher sans expresion reguliere ")) {
+                    nbFois = document.getElementById("matchAllId").innerHTML.matchAll(saissieUser).length;
+                    if (nbFois == 1) {
+                        nbFois = "une seule "
+                    }
+                    document.getElementById("message3").innerHTML = document.getElementById("message3").innerHTML =
+                        "Le mot " + saissieUser + " est apparu <span class='badge text-bg-danger'>" + nbFois + "</span> fois dans la recherche sans expression régulière.";
+
+                    backroundvert("message3");
+                }
+                else {
+                    nbFois = document.getElementById("matchAllId").innerHTML.matchAll(/cats/ig).length;
+                    document.getElementById("message3").innerHTML = document.getElementById("message3").innerHTML =
+                        "Le mot " + saissieUser + " est apparu <span class='badge text-bg-danger'>" + nbFois + "</span> fois dans la recherche sans expression régulière.";
+
+                    backroundreuge("message3");
+                }
+            }
+
+            // includes() elle permet  chercher une séquence de caractere dans une chaine de caractere  et revoie true si la chaine es trouve sinon false
+
+
+            function searchACats(idMessage ="message4") {
+
+                saissieUser = prompt("Recharcherz Cats ou cats.");
+                if (saissieUser.includes("cats") || saissieUser.includes("Cats")) {
+
+                    if (confirm("voulez vous rechercher sans expresion reguliere ")) {
+                        nbFois = document.getElementById("matchAllId").innerHTML.matchAll(saissieUser).length;
+                        if (nbFois == 1) {
+                            nbFois = "une seule "
+                        }
+                        document.getElementById(idMessage).innerHTML = document.getElementById("message3").innerHTML =
+                            "Le mot " + saissieUser + " est apparu <span class='badge text-bg-danger'>" + nbFois + "</span> fois dans la recherche sans expression régulière.";
+
+                        backroundvert(idMessage);
+                    }
+                    else {
+                        nbFois = document.getElementById("matchAllId").innerHTML.matchAll(/cats/ig).length;
+                        document.getElementById("message4").innerHTML = document.getElementById("message3").innerHTML =
+                            "Le mot " + saissieUser + " est apparu <span class='badge text-bg-danger'>" + nbFois + "</span> fois dans la recherche Avec expression régulière.";
+
+                        backroundreuge("message4");
+                    }
+                }
+                else {
+                    document.getElementById("messageErreurIncludes").innerHTML = `${saissieUser} est différent de "cats" ou "Cats"`;
+
+                    document.getElementById("messageErreurIncludes").classList.add("alert", "alert-danger");
+                }
+            }
+            
+            // startsWith(values) permet de renvoyer true si la chaine commence par la valeur fournie
+            
+                        dateDeNaissance = new Date();
+                        function getDateNaissance() {
+                         dateDeNaissance   = document.getElementById("dateDeNaissance").value;
+                            showModal(dateDeNaissance);
+                        }
+
+            function showModal(dateDeNaissance) {
+                //simulation de click
+                document.getElementById("buttonModal").click();
+
+                // Recuperation de l'annee de naissance user
+                anneeUser = new Date(dateDeNaissance).getFullYear();
+
+                //Recuperation de l'annee acturlle
+                anneeActuelle = new Date().getFullYear();
+
+                // calcul age
+                age = anneeActuelle - anneeUser
+                if (age.toString().startsWith("1") && age.toString().endsWith("8")) {
+                    searchACats("message5");
+                }
+                else {
+                    document.getElementById("messageErreurStartWith").innerHTML = "Il faut avoir 18 ans pill pour pouvoir faire cette rechercher";
+                    document.getElementById("messageErreurStartWith").classList.add("alert", "alert-danger");
+                }
+
+            }
+
+
+
+
+
+
+        </script>
+
+
+        <!-- modal pour selectnioner date de naissance -->
+        <button id="buttonModal" type="button" hidden class="btn btn-primary" data-bs-toggle="modal"
+            data-bs-target="#exampleModal">
+            Launch demo modal
+        </button>
+
+        <!-- Modal -->
+        <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <!-- header -->
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="exampleModalLabel">Saissiez votre date de naissance</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <!-- body -->
+                    <div class="modal-body">
+                        <form action="">
+                            <label for="dateDeNaissance" class="form-label">Selectionner Votre date de naissance</label>
+                            <input type="date" id="dateDeNaissance" name="dateDeNaissance" class="form-control">
+
+                        </form>
+
+                    </div>
+                    <!-- footer -->
+                    <div class="modal-footer">
+                        <button onclick="getDateNaissance()" type="button" class="btn btn-secondary"
+                            data-bs-dismiss="modal">Envoyer</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+</body>
+
+</html>
