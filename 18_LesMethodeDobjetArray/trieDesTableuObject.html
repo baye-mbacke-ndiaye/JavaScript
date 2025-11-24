@@ -7,5 +7,45 @@
 </head>
 <body>
     
+ <p id="Demo"></p>
+ <button onclick="trierTab(true)">Trier</button>
+    <script>
+        // Tableau d'objets représentant des voitures
+        const TabCars = [
+            { marque: "BMW", modele: "X5", annee: 2019 }, // position 0
+            { marque: "Audi", modele: "Q7", annee: 2020 }, // position 1
+            { marque: "Mercedes", modele: "GLE", annee: 2018 }, // position 2
+            { marque: "Volvo", modele: "XC90", annee: 2021 } // position 3
+        ];
+
+        // Référence à l'élément où l'on affiche la liste
+        const demoEl = document.getElementById("Demo");
+
+        // Fonction utilitaire : affiche le contenu du tableau dans la page
+        function renderCars() {
+            // On transforme chaque objet en chaîne lisible puis on les joint par des sauts de ligne
+            demoEl.innerHTML = TabCars
+                .map(car => `Marque: ${car.marque}, Modèle: ${car.modele}, Année: ${car.annee}`)
+                .join("<br>");
+        }
+
+        // Affichage initial
+        renderCars();
+
+        /**
+         * Trie le tableau `TabCars` par année et ré-affiche la liste.
+         * @param {boolean} isTrie - si true, on effectue le tri (par année croissante)
+         */
+        function trierTab(isTrie = false) {
+            // Si on demande le tri, on utilise Array.prototype.sort avec une fonction de comparaison
+            if (isTrie) {
+                TabCars.sort((a, b) => a.annee - b.annee);
+            }
+
+            // Après éventuellement avoir trié, on met à jour l'affichage
+            renderCars();
+        }
+
+    </script>
 </body>
 </html>

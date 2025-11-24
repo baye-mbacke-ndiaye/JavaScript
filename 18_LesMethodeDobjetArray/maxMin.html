@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        .premier {
+            background-color: bisque;
+            text-align: center;
+
+        }
+
+        #demo,
+        #demo2,
+        #text {
+            background-color: aqua;
+            border-radius: 5px;
+            font-size: 20px;
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+        }
+    #demo1,
+        #demo3 {
+            background-color: lightgreen;
+            border-radius: 5px;
+            font-size: 20px;
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="premier">
+        <p id="text">Premiere méthode</p>
+
+        <p>Valeur maximum</p>
+        <p id="demo"></p>
+
+        <p>Valeur minimum</p>
+        <p id="demo2"></p>
+
+        <p id="text">deuxième méthode</p>
+
+        <p>Valeur maximum</p>
+        <p id="demo1"></p>
+
+        <p>Valeur minimum</p>
+        <p id="demo3"></p>
+    </div>
+
+    <script>
+        const points = [10, 5, 20, 8, 15];
+
+        // premier méthode pour trouver le maximum et le minimum dans un tableau
+        document.getElementById("demo").innerHTML = points.sort(function (a, b) { return a - b })[points.length - 1] + " est la valeur maximum";
+        document.getElementById("demo2").innerHTML = points.sort(function (a, b) { return b - a })[points.length - 1] + " est la valeur minimum";
+
+        // dexieme methode pour trover la valeur maximum et minimum da un tableau
+        document.getElementById("demo1").innerHTML = Math.max.apply(null, points) + " est la valeur maximum";
+        document.getElementById("demo3").innerHTML = Math.min.apply(null, points) + " est la valeur minimum";
+
+    </script>
+</body>
+
+</html>
