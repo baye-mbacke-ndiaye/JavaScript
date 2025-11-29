@@ -48,6 +48,9 @@
 
         <p>Valeur minimum</p>
         <p id="demo3"></p>
+
+        <p id="max"></p>
+        <p id="min"></p>
     </div>
 
     <script>
@@ -60,6 +63,22 @@
         // dexieme methode pour trover la valeur maximum et minimum da un tableau
         document.getElementById("demo1").innerHTML = Math.max.apply(null, points) + " est la valeur maximum";
         document.getElementById("demo3").innerHTML = Math.min.apply(null, points) + " est la valeur minimum";
+
+        // 3eme methode pour trover la valeur maximum et minimum da un tableau sans utiliser les methodes sort et apply
+        
+        let max = points[0];
+        let min = points[0];
+        for (let i = 1; i < points.length; i++) {
+            if (points[i] > max) {
+                max = points[i];
+            }
+            if (points[i] < min) {
+                min = points[i];
+            }
+        }
+
+        document.getElementById("max").innerHTML = max + " est la valeur maximum";
+        document.getElementById("min").innerHTML = min + " est la valeur minimum";
 
     </script>
 </body>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <!-- cdn bootsrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- cnd font awsom -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <!-- css -->
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+  <!-- partie button -->
+  <div id="buttonAddAnsLIstes">
+
+    <!-- button ajouter -->
+    <button class="btn btn-primary" onclick="showFrmAddUser()">
+      <i class="fa-sharp fa-solid fa-plus">
+      </i>Ajouter un utilisateur</button>
+
+    <!-- button liste -->
+
+    <button class="btn btn-primary" onclick="showListeUser()">
+      <i class="fa-solid fa-list-check"></i>
+      </i>Afficher liste</button>
+
+  </div>
+ <!-- message alert -->
+ <div class="col-lg-6 mx-auto" role="alert" id="message"></div>
+
+  <!-- formulaire Ajoute un utilisateur -->
+  <form class="col-lg-6 mx-auto">
+    <!-- Nom -->
+    <label for="form-label" for="Nom">Nom</label>
+    <input  required id="nom" type="text" class="form-control col-lg-3" placeholder="Entez le nom">
+
+    <!-- profil -->
+    <label class="form-label mt-3" for="profil">Profil</label>
+    <select required id="profil" class="form-select" aria-label="Default select example">
+      <option selected>Selectioner le profil</option>
+      <option value="Etudiant">Etudiant</option>
+      <option value="Professeur">Professeur</option>
+      <option value="Admin">Admin</option>
+    </select>
+
+    <!-- button soumission -->
+    <div style="text-align: center; padding: 10px;">
+      <button id="btnAjouter" class="btn btn-primary" onclick="addUser()">Ajouter</button>
+    </div>
+
+    <!-- button modification -->
+    <div style="text-align: center; padding: 10px;">
+      <button id="btnModifier" class="btn btn-secondary" onclick="updateUser()">Modifier</button>
+    </div>
+  </form>
+
+  <!-- afficher Liste Des utilisateurs -->
+  <table id="ListUserIdd" class="table table-hover mx-auto" style="width:650px ;">
+    <thead>
+      <tr>
+        <th scope="col">#</th>
+        <th scope="col">Nom</th>
+        <th scope="col">Profil</th>
+        <th scope="col">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Les utilisateurs seront ajoutés ici -->
+    </tbody>
+  </table>
+
+
+  <!-- javascript -->
+  <script src="index.js"></script>
+</body>
+
+</html>
