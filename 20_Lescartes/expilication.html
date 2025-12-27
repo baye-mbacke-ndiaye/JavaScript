@@ -1,0 +1,60 @@
+Les cartes
+============
+Explication
+---------
+une carte contient des pairs clé/valeur. Chaque clé est unique dans la carte et est utilisée pour accéder à sa valeur associée. Les cartes sont utiles pour stocker des données où l'association entre les éléments est importante. 
+Voici quelques opérations courantes que l'on peut effectuer avec des cartes :
+- **Création d'une carte** : On peut créer une carte vide ou initialiser une carte avec des paires clé/valeur.
+- **Ajout d'une paire clé/valeur** : On peut ajouter une nouvelle paire
+    clé/valeur à la carte. Si la clé existe déjà, sa valeur sera mise à jour.
+- **Accès à une valeur** : On peut accéder à la valeur associée à une clé spécifique.
+- **Suppression d'une paire clé/valeur** : On peut supprimer une paire clé
+    /valeur en utilisant sa clé.
+- **Vérification de l'existence d'une clé** : On peut vérifier si une
+    clé spécifique existe dans la carte.
+- **Itération sur les paires clé/valeur** : On peut parcourir toutes
+    les paires clé/valeur dans la carte.
+Les cartes sont souvent utilisées dans la programmation pour gérer des collections de données où l'accès rapide aux
+éléments par une clé unique est nécessaire.
+Exemple en JavaScript
+```javascript
+// Création d'une carte
+let maCarte = new Map();
+// Ajout de paires clé/valeur
+maCarte.set('nom', 'Alice');
+maCarte.set('âge', 30);
+
+
+Les methodes de l'objet array
+
+set()
+get()
+has()
+delete()
+clear()
+forEach()
+entries()
+// Accès à une valeur
+console.log(maCarte.get('nom')); // Affiche 'Alice'
+
+syntaxe
+
+il existe plusieurs façons de créer une carte en JavaScript. La méthode la plus courante est d'utiliser le constructeur Map(). Voici quelques exemples de syntaxe pour créer une carte :
+
+passer un tableau a new Map()
+let maCarte = new Map([
+    ['nom', 'Alice'],
+    ['âge', 30],
+    ['ville', 'Paris']
+]);
+
+// Utilisation de la méthode set()
+let maCarte = new Map();
+maCarte.set('nom', 'Alice');
+
+différence entre objet et map
+1. Clés : Dans un objet, les clés sont des chaînes de caractères (ou des
+Symboles), tandis que dans une carte, les clés peuvent être de n'importe quel type, y compris des objets, des fonctions, etc.
+2. Ordre : Les cartes conservent l'ordre d'insertion des paires clé/valeur, tandis que les objets ne garantissent pas cet ordre.
+3. Taille : Les cartes ont une propriété size qui indique le nombre de paires clé/
+valeur, tandis que pour les objets, il faut calculer la taille manuellement.
