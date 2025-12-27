@@ -30,3 +30,13 @@ h4{
 .hide{
     display: none;
 }
+
+.fa-edit{
+    color: rgb(142, 142, 31);
+    font-size: 20px;
+
+}
+.fa-trash-alt{
+    color: red;
+    font-size: 20px;
+}
