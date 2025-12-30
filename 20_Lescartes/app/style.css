@@ -40,3 +40,8 @@ h4{
     color: red;
     font-size: 20px;
 }
+
+#listeNotes{
+    height: 300px;
+    overflow: auto;
+}

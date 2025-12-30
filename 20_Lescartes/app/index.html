@@ -30,21 +30,24 @@
 
 
             <div class="col-6">
-                <label class="form-label" for="Contenu">Contenu</label>
-                <input type="text" name="Contenu" id="Contenu" class="form-control">
+                <label class="form-label" for="contenu">Contenu</label>
+                <input type="text" name="contenu" id="contenu" class="form-control">
             </div>
 
-            <button id="btn-submit" type="submit" class="btn btn-primary col-2 mt-4">
+            <button onclick="addNote()" id="btn-submit" type="submit" class="btn btn-primary col-2 mt-4">
                 <i class="fas fa-plus"></i>
+                <!-- < -->
             </button>
+
+            <div id="messageError" class=" mt-3" role="alert"></div>
 
 
         </li>
 
 
         <li id="Li-Modif-Supp" class="list-group-item mb-3">
-            <button class="btn btn-danger">Supprimer</button>
-            <button class="btn btn-warning">Modifier</button>
+            <button onclick="deleteNote()" class="btn btn-danger">Supprimer</button>
+            <button onclick="EditNote()" id="btnModiffier" class="btn btn-warning">Modifier</button>
 
         </li>
 
@@ -52,23 +55,8 @@
 
     <!-- listes des notes -->
 
-    <ul class="list-group col-6 mx-auto ">
-        <li class="list-group-item">
-            <input class="form-check-input me-1" type="checkbox" value="" id="secondCheckbox">
-            <b>
-                <label class="form-check-label" for="secondCheckbox">Second checkbox</label> <br>
-            </b>
+    <ul id="listeNotes" class="list-group col-6 mx-auto ">
 
-            <div style="float: left;">
-                <label style="margin-left: 25px;" class="form-check-label" for="secondCheckbox">Ma note</label>
-            </div>
-
-            <div style="float: right;">
-                <i class="fas fa-edit" onclick="EditNote()"></i>
-                <i class="fas fa-trash-alt" onclick="deleteNote()"></i>
-            </div>
-
-        </li>
     </ul>
 
     <!-- js -->
